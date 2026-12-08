@@ -1,0 +1,9 @@
+Flask
+sentence-transformers
+pandas
+ollama
+openpyxl
+python-dotenv
+numpy
+scikit-learn
+gunicorn

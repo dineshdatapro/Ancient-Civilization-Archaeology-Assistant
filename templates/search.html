@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Search — Archaeology Assistant{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="container">
+        <div class="parchment-card page-card">
+            <h1><i class="fas fa-search me-2" style="color: var(--gold-dark);"></i>Search Knowledge Base</h1>
+            <form method="GET" action="{{ url_for('search') }}" class="mb-4">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" class="form-control" name="q" value="{{ keyword }}"
+                           placeholder="Search questions about ancient history...">
+                    <button type="submit" class="btn btn-gold">Search</button>
+                </div>
+            </form>
+
+            {% if keyword %}
+                {% if results %}
+                <p class="text-muted mb-3">{{ results|length }} result(s) for "<strong>{{ keyword }}</strong>"</p>
+                {% for row in results %}
+                <div class="parchment-card search-result">
+                    <h5>{{ row.Question }}</h5>
+                    <p class="mb-1">{{ row.Answer[:300] }}{% if row.Answer|length > 300 %}...{% endif %}</p>
+                    <small class="text-muted"><i class="fas fa-tag me-1"></i>{{ row.Category }}</small>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="alert alert-parchment">
+                    <i class="fas fa-info-circle me-2"></i>No results found for "{{ keyword }}".
+                </div>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

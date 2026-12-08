@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}About — Archaeology Assistant{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="container">
+        <div class="parchment-card page-card">
+            <h1><i class="fas fa-scroll me-2" style="color: var(--gold-dark);"></i>About the Assistant</h1>
+            <p>
+                The <strong>Ancient Civilization &amp; Archaeology Assistant</strong> is an AI-powered educational tool
+                designed to help students, researchers, and history enthusiasts explore the ancient world.
+            </p>
+            <p>
+                Using semantic search over a curated knowledge base and a large language model, the assistant
+                provides accurate, context-aware answers about ancient civilizations, archaeological sites,
+                artifacts, historical figures, architecture, and writing systems.
+            </p>
+            <h3 class="mt-4">Expertise Areas</h3>
+            <ul>
+                <li>Ancient Egypt, Greece, Rome, Mesopotamia, Indus Valley, and China</li>
+                <li>Maya, Inca, and Aztec civilizations</li>
+                <li>Archaeological methods and conservation</li>
+                <li>UNESCO World Heritage Sites</li>
+            </ul>
+            <a href="{{ url_for('chat') }}" class="btn btn-gold mt-3">
+                <i class="fas fa-comments me-2"></i>Start a Conversation
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

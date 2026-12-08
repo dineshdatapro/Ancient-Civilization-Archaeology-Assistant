@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up — Archaeology Assistant{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="parchment-card auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">
+                <i class="fas fa-scroll"></i>
+            </div>
+            <h1>Join the Expedition</h1>
+            <p>Register to unlock the ancient knowledge archives</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-parchment alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('signup') }}">
+            <div class="mb-3">
+                <label for="username" class="form-label">Username</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                    <input type="text" class="form-control" id="username" name="username"
+                           placeholder="Choose a username" required autofocus>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                    <input type="email" class="form-control" id="email" name="email"
+                           placeholder="your@email.com" required>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="password" class="form-label">Password</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="password"
+                           placeholder="Create a secure password" required minlength="4">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-gold w-100 mb-3">
+                <i class="fas fa-feather-pointed me-2"></i>Register as Scholar
+            </button>
+        </form>
+
+        <p class="text-center mb-0" style="color: var(--brown-medium); font-family: var(--font-body);">
+            Already have an account?
+            <a href="{{ url_for('login') }}" class="fw-semibold">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

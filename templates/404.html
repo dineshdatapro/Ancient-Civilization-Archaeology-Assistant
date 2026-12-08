@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}404 — Page Not Found{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="error-page">
+    <div class="text-center">
+        <div class="error-code">404</div>
+        <h1 style="color: var(--gold-light); font-family: var(--font-display);">Lost in the Ruins</h1>
+        <p style="color: var(--sandstone-light); font-family: var(--font-body); max-width: 400px; margin: 1rem auto 2rem;">
+            This page has been buried by time. The path you seek no longer exists in these archives.
+        </p>
+        <a href="{{ url_for('home') if session.get('username') else url_for('login') }}" class="btn btn-gold">
+            <i class="fas fa-home me-2"></i>Return Home
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — Archaeology Assistant{% endblock %}
+
+{% block content %}
+<div class="page-wrapper">
+    <div class="container">
+        <div class="parchment-card page-card">
+            <h1><i class="fas fa-id-card me-2" style="color: var(--gold-dark);"></i>Scholar Profile</h1>
+            <p class="mb-4">
+                <i class="fas fa-user me-2"></i><strong>{{ username }}</strong>
+                &nbsp;·&nbsp;
+                <i class="fas fa-envelope me-2"></i>{{ email }}
+            </p>
+
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="profile-stat">
+                        <span class="stat-value">{{ total_questions }}</span>
+                        <span class="stat-label">KB Entries</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="profile-stat">
+                        <span class="stat-value">{{ total_categories }}</span>
+                        <span class="stat-label">Categories</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="profile-stat">
+                        <span class="stat-value">{{ chat_count }}</span>
+                        <span class="stat-label">Chat Turns</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="profile-stat">
+                        <span class="stat-value"><i class="fas fa-landmark"></i></span>
+                        <span class="stat-label">Explorer</span>
+                    </div>
+                </div>
+            </div>
+
+            <h5>Knowledge Base Coverage</h5>
+            <div class="progress mb-3" style="height: 8px;">
+                <div class="progress-bar progress-bar-gold" style="width: {{ kb_percent }}%"></div>
+            </div>
+
+            <h5>Session Activity</h5>
+            <div class="progress mb-4" style="height: 8px;">
+                <div class="progress-bar progress-bar-gold" style="width: {{ chat_percent }}%"></div>
+            </div>
+
+            <a href="{{ url_for('chat') }}" class="btn btn-gold">
+                <i class="fas fa-comments me-2"></i>Continue Exploring
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

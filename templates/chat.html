@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Chat — Archaeology Assistant{% endblock %}
+{% block main_class %}chat-page{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="chat-layout">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="chat-sidebar" id="chatSidebar">
+        <div class="sidebar-header">
+            <a href="{{ url_for('home') }}" class="text-decoration-none d-flex align-items-center gap-2 mb-2">
+                <span class="brand-icon"><i class="fas fa-landmark"></i></span>
+                <span style="font-family: var(--font-display); color: var(--gold-light); font-size: 0.9rem;">Archaeology Assistant</span>
+            </a>
+            <h2><i class="fas fa-compass"></i> Explore Topics</h2>
+        </div>
+
+        <div class="sidebar-content">
+            <div class="sidebar-topic" data-question="Tell me about the Great Pyramid of Giza">
+                <i class="fas fa-monument"></i> Great Pyramid of Giza
+            </div>
+            <div class="sidebar-topic" data-question="What is the Rosetta Stone and why is it important?">
+                <i class="fas fa-tablet"></i> The Rosetta Stone
+            </div>
+            <div class="sidebar-topic" data-question="Describe the Indus Valley Civilization">
+                <i class="fas fa-city"></i> Indus Valley Civilization
+            </div>
+            <div class="sidebar-topic" data-question="What happened to Pompeii?">
+                <i class="fas fa-volcano"></i> Pompeii &amp; Vesuvius
+            </div>
+            <div class="sidebar-topic" data-question="Tell me about the Terracotta Army">
+                <i class="fas fa-chess-knight"></i> Terracotta Army
+            </div>
+            <div class="sidebar-topic" data-question="How does carbon dating work in archaeology?">
+                <i class="fas fa-flask"></i> Carbon Dating
+            </div>
+            <div class="sidebar-topic" data-question="What is Stonehenge?">
+                <i class="fas fa-tree"></i> Stonehenge
+            </div>
+            <div class="sidebar-topic" data-question="Describe the Roman Colosseum">
+                <i class="fas fa-landmark-dome"></i> Roman Colosseum
+            </div>
+            <div class="sidebar-topic" data-question="What are UNESCO World Heritage Sites?">
+                <i class="fas fa-globe"></i> UNESCO Heritage Sites
+            </div>
+            <div class="sidebar-topic" data-question="Explain Egyptian hieroglyphics">
+                <i class="fas fa-ankh"></i> Egyptian Hieroglyphics
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="{{ url_for('home') }}" class="btn btn-outline-gold btn-sm w-100 mb-2">
+                <i class="fas fa-home me-1"></i> Home
+            </a>
+            <a href="{{ url_for('logout') }}" class="btn btn-sm w-100 text-danger" style="border: 1px solid rgba(220,53,69,0.5);">
+                <i class="fas fa-sign-out-alt me-1"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <div class="chat-main">
+        <header class="chat-header">
+            <div class="chat-header-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1><i class="fas fa-landmark me-2" style="color: var(--gold-dark);"></i>Ancient Civilization Assistant</h1>
+                    <span class="status"><i class="fas fa-circle text-success me-1" style="font-size: 0.5rem; vertical-align: middle;"></i>Online — Ask about archaeology &amp; ancient history</span>
+                </div>
+            </div>
+            <button class="btn btn-outline-gold btn-clear-chat" id="clearChatBtn">
+                <i class="fas fa-trash-alt me-1"></i> Clear Chat
+            </button>
+        </header>
+
+        <div class="chat-messages" id="chatMessages">
+            <!-- Welcome (hidden when messages exist) -->
+            <div class="welcome-message" id="welcomeBlock" {% if history %}style="display:none"{% endif %}>
+                <div class="welcome-icon">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <h2>Welcome to the Archives</h2>
+                <p>
+                    I am your guide through ancient civilizations, archaeological discoveries,
+                    historical artifacts, and cultural heritage. Ask me anything about the ancient world.
+                </p>
+                <div class="suggestion-chips">
+                    <button class="suggestion-chip" data-question="What civilizations existed along the Nile River?">Nile Civilizations</button>
+                    <button class="suggestion-chip" data-question="How do archaeologists excavate ancient sites?">Excavation Methods</button>
+                    <button class="suggestion-chip" data-question="What is the significance of the Silk Road?">The Silk Road</button>
+                    <button class="suggestion-chip" data-question="Tell me about Maya civilization">Maya Civilization</button>
+                </div>
+            </div>
+
+            <!-- Chat History -->
+            {% for item in history %}
+            <div class="message user">
+                <div class="message-avatar"><i class="fas fa-user"></i></div>
+                <div class="message-content">
+                    <div class="message-bubble">{{ item.user }}</div>
+                </div>
+            </div>
+            <div class="message bot">
+                <div class="message-avatar"><i class="fas fa-landmark"></i></div>
+                <div class="message-content">
+                    <div class="message-bubble markdown-body">{{ item.bot }}</div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="message-avatar" style="background: linear-gradient(135deg, var(--brown-warm) 0%, var(--brown-deep) 100%); color: var(--gold-light);">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="typing-bubble">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+                <textarea id="messageInput" rows="1" placeholder="Ask about ancient civilizations, sites, artifacts..." maxlength="2000"></textarea>
+                <div class="chat-input-actions">
+                    <button class="btn-send" id="sendBtn" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="chat-disclaimer">
+                <i class="fas fa-info-circle me-1"></i>
+                Responses are generated from the archaeology knowledge base. Verify critical facts with scholarly sources.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

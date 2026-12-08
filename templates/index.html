@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Archaeology Assistant{% endblock %}
+{% block main_class %}home-page{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero-section">
+    <div class="container">
+        <div class="hero-badge">
+            <i class="fas fa-compass"></i>
+            Museum of Ancient Worlds
+        </div>
+        <h1>Ancient Civilization &amp; Archaeology Assistant</h1>
+        <p class="lead">
+            Journey through millennia of human history — from the pyramids of Egypt
+            to the forums of Rome, from lost cities to treasured artifacts.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('chat') }}" class="btn btn-gold btn-lg">
+                <i class="fas fa-comments me-2"></i>Start Exploring
+            </a>
+            <a href="#civilizations" class="btn btn-outline-gold btn-lg">
+                <i class="fas fa-book-open me-2"></i>Browse Topics
+            </a>
+        </div>
+        <div class="fact-banner">
+            <i class="fas fa-lightbulb me-2"></i>
+            <strong>Did you know?</strong> {{ aquatic_species_fact }}
+        </div>
+    </div>
+</section>
+
+<!-- Ancient Civilizations -->
+<section id="civilizations" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-globe-africa me-2"></i>Ancient Civilizations</h2>
+            <p>Great empires and cultures that shaped the foundations of human society</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon egypt"><i class="fas fa-ankh"></i></div>
+                    <h3>Ancient Egypt</h3>
+                    <p>Pharaohs, pyramids, and hieroglyphics along the Nile — one of history's most enduring civilizations.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Pyramids</span>
+                        <span class="topic-tag">Hieroglyphs</span>
+                        <span class="topic-tag">Nile</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon greece"><i class="fas fa-columns"></i></div>
+                    <h3>Ancient Greece</h3>
+                    <p>Democracy, philosophy, and the Olympic Games — the cradle of Western thought and culture.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Philosophy</span>
+                        <span class="topic-tag">Democracy</span>
+                        <span class="topic-tag">Mythology</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon rome"><i class="fas fa-landmark-dome"></i></div>
+                    <h3>Ancient Rome</h3>
+                    <p>From republic to empire — engineering marvels, law, and military prowess across three continents.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Colosseum</span>
+                        <span class="topic-tag">Legions</span>
+                        <span class="topic-tag">Aqueducts</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon meso"><i class="fas fa-sun"></i></div>
+                    <h3>Mesopotamia</h3>
+                    <p>The land between two rivers — birthplace of writing, the wheel, and urban civilization.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Cuneiform</span>
+                        <span class="topic-tag">Babylon</span>
+                        <span class="topic-tag">Ziggurats</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon indus"><i class="fas fa-water"></i></div>
+                    <h3>Indus Valley</h3>
+                    <p>Advanced urban planning at Mohenjo-daro and Harappa — one of the world's earliest civilizations.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Harappa</span>
+                        <span class="topic-tag">Urban Planning</span>
+                        <span class="topic-tag">Seals</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon china"><i class="fas fa-dragon"></i></div>
+                    <h3>Ancient China</h3>
+                    <p>The Great Wall, the Silk Road, and dynasties that ruled for thousands of years.</p>
+                    <div class="topic-tags">
+                        <span class="topic-tag">Dynasties</span>
+                        <span class="topic-tag">Silk Road</span>
+                        <span class="topic-tag">Terracotta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Archaeological Sites -->
+<section id="sites" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-map-location-dot me-2"></i>Archaeological Sites</h2>
+            <p>Remarkable locations where the past has been unearthed and preserved for humanity</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon egypt"><i class="fas fa-monument"></i></div>
+                    <h3>Giza Plateau</h3>
+                    <p>Home to the Great Pyramid and the Sphinx — icons of ancient Egyptian engineering.</p>
+                    <div class="topic-tags"><span class="topic-tag">UNESCO</span><span class="topic-tag">Pyramids</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon greece"><i class="fas fa-mountain"></i></div>
+                    <h3>Acropolis of Athens</h3>
+                    <p>The Parthenon crowns this sacred hill — a symbol of classical Greek achievement.</p>
+                    <div class="topic-tags"><span class="topic-tag">Parthenon</span><span class="topic-tag">Athena</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon rome"><i class="fas fa-volcano"></i></div>
+                    <h3>Pompeii</h3>
+                    <p>Frozen in time by Vesuvius — a window into daily Roman life in 79 CE.</p>
+                    <div class="topic-tags"><span class="topic-tag">Vesuvius</span><span class="topic-tag">Preservation</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon meso"><i class="fas fa-tree"></i></div>
+                    <h3>Stonehenge</h3>
+                    <p>A prehistoric monument of massive standing stones on the Salisbury Plain.</p>
+                    <div class="topic-tags"><span class="topic-tag">Neolithic</span><span class="topic-tag">Mystery</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon indus"><i class="fas fa-city"></i></div>
+                    <h3>Mohenjo-daro</h3>
+                    <p>One of the largest settlements of the Indus Valley Civilization, remarkably planned.</p>
+                    <div class="topic-tags"><span class="topic-tag">Drainage</span><span class="topic-tag">Bronze Age</span></div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon china"><i class="fas fa-chess-knight"></i></div>
+                    <h3>Terracotta Army</h3>
+                    <p>Thousands of life-sized clay warriors guarding the tomb of China's first emperor.</p>
+                    <div class="topic-tags"><span class="topic-tag">Qin Dynasty</span><span class="topic-tag">Xi'an</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Artifacts -->
+<section id="artifacts" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-gem me-2"></i>Artifacts</h2>
+            <p>Objects crafted by ancient hands that tell stories across thousands of years</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon egypt"><i class="fas fa-tablet"></i></div>
+                    <h3>Rosetta Stone</h3>
+                    <p>The key that unlocked Egyptian hieroglyphics through trilingual inscriptions.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon greece"><i class="fas fa-mask"></i></div>
+                    <h3>Mask of Agamemnon</h3>
+                    <p>A gold funeral mask from Mycenae, associated with Homer's legendary king.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon rome"><i class="fas fa-helmet-safety"></i></div>
+                    <h3>Roman Pottery &amp; Tools</h3>
+                    <p>Amphorae, coins, and everyday items revealing Roman trade and daily life.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Historical Figures -->
+<section id="figures" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-crown me-2"></i>Historical Figures</h2>
+            <p>Leaders, thinkers, and builders who left indelible marks on history</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="parchment-card topic-card text-center">
+                    <div class="topic-icon egypt mx-auto"><i class="fas fa-user-tie"></i></div>
+                    <h3>Tutankhamun</h3>
+                    <p>The boy pharaoh whose intact tomb revealed treasures of the New Kingdom.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="parchment-card topic-card text-center">
+                    <div class="topic-icon greece mx-auto"><i class="fas fa-brain"></i></div>
+                    <h3>Aristotle</h3>
+                    <p>Philosopher and polymath whose ideas shaped science, ethics, and politics.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="parchment-card topic-card text-center">
+                    <div class="topic-icon rome mx-auto"><i class="fas fa-chess-king"></i></div>
+                    <h3>Julius Caesar</h3>
+                    <p>General, statesman, and dictator who transformed the Roman Republic.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="parchment-card topic-card text-center">
+                    <div class="topic-icon china mx-auto"><i class="fas fa-user-shield"></i></div>
+                    <h3>Qin Shi Huang</h3>
+                    <p>First Emperor of China, unifier of warring states and builder of the Great Wall.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ancient Architecture -->
+<section id="architecture" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-archway me-2"></i>Ancient Architecture</h2>
+            <p>Monumental structures that demonstrate engineering genius across civilizations</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon egypt"><i class="fas fa-monument"></i></div>
+                    <h3>Pyramids &amp; Temples</h3>
+                    <p>Massive stone monuments aligned with celestial bodies and religious devotion.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon greece"><i class="fas fa-dungeon"></i></div>
+                    <h3>Greek Temples</h3>
+                    <p>Doric, Ionic, and Corinthian orders — harmony, proportion, and divine worship.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon rome"><i class="fas fa-bridge"></i></div>
+                    <h3>Roman Engineering</h3>
+                    <p>Arches, aqueducts, amphitheaters, and roads that connected an empire.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Writing Systems -->
+<section id="writing" class="topic-section">
+    <div class="container">
+        <div class="section-header">
+            <h2><i class="fas fa-pen-fancy me-2"></i>Writing Systems</h2>
+            <p>Scripts and languages that recorded laws, stories, and the voices of the ancient world</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon egypt"><i class="fas fa-language"></i></div>
+                    <h3>Hieroglyphics</h3>
+                    <p>Pictorial script of ancient Egypt — sacred carvings on temple walls and tombs.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon meso"><i class="fas fa-grip-lines-vertical"></i></div>
+                    <h3>Cuneiform</h3>
+                    <p>Wedge-shaped impressions on clay tablets — humanity's earliest known writing.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="parchment-card topic-card">
+                    <div class="topic-icon greece"><i class="fas fa-font"></i></div>
+                    <h3>Greek Alphabet</h3>
+                    <p>Ancestor of the Latin alphabet — foundation of Western literacy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="parchment-card cta-card">
+            <h2><i class="fas fa-comments me-2"></i>Ready to Ask the Archivist?</h2>
+            <p>Our AI assistant draws from a curated knowledge base of ancient civilizations, archaeology, and cultural heritage. Ask anything about the past.</p>
+            <a href="{{ url_for('chat') }}" class="btn btn-gold btn-lg">
+                <i class="fas fa-paper-plane me-2"></i>Open Chat Assistant
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
