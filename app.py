@@ -1,6 +1,7 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
-from sentence_transformers import SentenceTransformer, util
-import pandas as pd
+from openpyxl import load_workbook
+from pathlib import Path
+import re
 import sqlite3
 import ollama
 import os
@@ -16,11 +17,13 @@ app = Flask(__name__)
 app.secret_key = "Ancient_Civilization_Archaeology_key"
 
 DATABASE = "Ancient_Civilization_Archaeology_Assistant.db"
-EXCEL_FILE = "Ancient_Civilization_Archaeology_Assistant_Knowledge_Base_500.xlsx"
+EXCEL_FILE = Path(__file__).with_name(
+    "Ancient_Civilization_Archaeology_Assistant_Knowledge_Base_500.xlsx"
+)
 
 
 
-OLLAMA_API_KEY = os.getenv("OLLAMA_API_KE","f59e60590476448083e0631549ad30e0.xqaQO9iDzlar6zJqibeyfXJw")
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY","")
 
 if not OLLAMA_API_KEY:
     raise Exception("OLLAMA_API_KEY environment variable is not set.")
@@ -135,105 +138,86 @@ def login_required(f):
 
 
 # ==========================================================
-# Load Sentence Transformer
-# ==========================================================
-
-print("Loading embedding model...")
-
-model = SentenceTransformer("paraphrase-MiniLM-L6-v2")
-
-print("Embedding model loaded.")
-
-
-# ==========================================================
 # Load Knowledge Base
 # ==========================================================
 
-print("Loading Ancient Civilization Archaeology Assistant Knowledge Base...")
+def load_knowledge_base():
+    print("Loading Ancient Civilization Archaeology Assistant Knowledge Base...")
 
-df = pd.read_excel(EXCEL_FILE)
+    workbook = load_workbook(EXCEL_FILE, read_only=True, data_only=True)
 
-required_columns = [
-    "Question",
-    "Answer",
-    "Category"
-]
+    try:
+        worksheet = workbook.active
+        if worksheet is None:
+            raise ValueError("Knowledge base spreadsheet has no active worksheet.")
 
-for col in required_columns:
+        rows = worksheet.iter_rows(values_only=True)
+        headers = next(rows, None)
 
-    if col not in df.columns:
+        if headers is None:
+            raise ValueError("Knowledge base spreadsheet is empty.")
 
-        raise Exception(f"Missing column : {col}")
+        column_indexes = {
+            str(value).strip(): index
+            for index, value in enumerate(headers)
+            if value is not None
+        }
+        required_columns = ("Question", "Answer", "Category")
+        missing_columns = [
+            column for column in required_columns
+            if column not in column_indexes
+        ]
+        if missing_columns:
+            raise ValueError(
+                f"Missing knowledge base columns: {', '.join(missing_columns)}"
+            )
 
-print("Knowledge Base Loaded")
+        knowledge_base = []
+        for row in rows:
+            question = row[column_indexes["Question"]]
+            if question is None or not str(question).strip():
+                continue
 
-# ==========================================================
-# Generate Embeddings
-# ==========================================================
+            knowledge_base.append({
+                "Question": str(question).strip(),
+                "Answer": str(row[column_indexes["Answer"]] or "").strip(),
+                "Category": str(row[column_indexes["Category"]] or "").strip(),
+            })
 
-print("Generating Embeddings...")
-
-df["embedding"] = df["Question"].apply(
-    lambda x: model.encode(
-        str(x),
-        convert_to_tensor=True
-    )
-)
-
-print("Embeddings Ready")
+        print("Knowledge Base Loaded")
+        return knowledge_base
+    finally:
+        workbook.close()
 
 
-# ==========================================================
-# Retrieve Top K Results
-# ==========================================================
+knowledge_base = load_knowledge_base()
 
-def retrieve_relevant_context(user_query, top_k=3):
 
-    query_embedding = model.encode(
-        user_query,
-        convert_to_tensor=True
-    )
+def tokenize(text):
+    return set(re.findall(r"\w+", str(text).casefold()))
 
-    similarities = []
 
-    for index, row in df.iterrows():
+def search_knowledge_base(keyword):
+    query_tokens = tokenize(keyword)
+    if not query_tokens:
+        return []
 
-        score = util.pytorch_cos_sim(
-            query_embedding,
-            row["embedding"]
-        ).item()
+    matches = []
+    for index, row in enumerate(knowledge_base):
+        question_tokens = tokenize(row["Question"])
+        searchable_tokens = question_tokens | tokenize(
+            f'{row["Answer"]} {row["Category"]}'
+        )
+        matched_tokens = query_tokens & searchable_tokens
+        if matched_tokens:
+            score = sum(
+                2 if token in question_tokens else 1
+                for token in matched_tokens
+            )
+            matches.append((score, index, row))
 
-        similarities.append(score)
-
-    df["similarity"] = similarities
-
-    top_results = df.sort_values(
-        by="similarity",
-        ascending=False
-    ).head(top_k)
-
-    context = ""
-
-    retrieved_questions = []
-
-    for _, row in top_results.iterrows():
-
-        retrieved_questions.append(row["Question"])
-
-        context += f"""
-Question:
-{row['Question']}
-
-Answer:
-{row['Answer']}
-
-Category:
-{row['Category']}
-
------------------------------------
-"""
-
-    return context, retrieved_questions
+    matches.sort(key=lambda match: (-match[0], match[1]))
+    return [row for _, _, row in matches]
 
 
 # ==========================================================
@@ -268,16 +252,15 @@ Your expertise includes:
 
 Rules:
 
-Only answer using the retrieved archaeological knowledge.
-
-Provide educational and historical explanations.
+Provide accurate, educational, and historically grounded explanations.
 
 If the question is outside archaeology or ancient civilizations,
 politely explain that your knowledge is limited to this domain.
 
-Keep responses professional and concise.
+Keep responses professional, clear, and concise. Structure answers with a
+short explanation and a few bullets or headings when they improve readability.
 
-Do not hallucinate.
+If you are uncertain, say so. Do not invent facts, quotations, or citations.
 """
 
 
@@ -352,11 +335,6 @@ def random_fact():
 
 def generate_response(user_question):
 
-    context, retrieved_questions = retrieve_relevant_context(
-        user_question,
-        top_k=3
-    )
-
     history = build_chat_history()
 
     conversation = ""
@@ -372,28 +350,14 @@ Assistant:
 
 """
 
-    prompt = f"""
-{SYSTEM_PROMPT}
+    prompt = f"""User and session context:
+Signed-in username: {session.get("username", "guest")}
 
-==========================
-Conversation History
-==========================
+Recent conversation:
+{conversation or "No previous messages in this chat."}
 
-{conversation}
-
-==========================
-Retrieved chemistry Knowledge
-==========================
-
-{context}
-
-==========================
-Current User Question
-==========================
-
+Current question:
 {user_question}
-
-Answer professionally.
 """
 
     try:
@@ -404,6 +368,10 @@ Answer professionally.
 
             messages=[
 
+                {
+                    "role":"system",
+                    "content":SYSTEM_PROMPT
+                },
                 {
                     "role":"user",
                     "content":prompt
@@ -421,7 +389,7 @@ Answer professionally.
 
     add_chat(user_question, answer)
 
-    return answer, retrieved_questions
+    return answer
 
 
 # ==========================================================
@@ -569,7 +537,7 @@ def send_message():
 
             })
 
-        answer, retrieved_questions = generate_response(
+        answer = generate_response(
             user_message
         )
 
@@ -581,7 +549,7 @@ def send_message():
 
             "answer":answer,
 
-            "retrieved_questions":retrieved_questions,
+            "retrieved_questions":[],
 
             "history":session["chat_history"]
 
@@ -636,11 +604,9 @@ def about():
 
 def categories():
 
-    categories = sorted(
-
-        df["Category"].unique().tolist()
-
-    )
+    categories = sorted({
+        row["Category"] for row in knowledge_base if row["Category"]
+    })
 
     return render_template(
 
@@ -661,25 +627,8 @@ def categories():
 
 def search():
 
-    keyword = request.args.get("q","")
-
-    results = []
-
-    if keyword != "":
-
-        filtered = df[
-
-            df["Question"].str.contains(
-                keyword,
-                case=False,
-                na=False
-            )
-
-        ]
-
-        results = filtered.to_dict(
-            orient="records"
-        )
+    keyword = request.args.get("q", "").strip()
+    results = search_knowledge_base(keyword) if keyword else []
 
     return render_template(
 
@@ -722,13 +671,15 @@ def profile():
 
         email=email,
 
-        total_questions=len(df),
+        total_questions=len(knowledge_base),
 
-        total_categories=df["Category"].nunique(),
+        total_categories=len({
+            row["Category"] for row in knowledge_base if row["Category"]
+        }),
 
         chat_count=chat_count,
 
-        kb_percent=min(100, int(len(df) / 10)),
+        kb_percent=min(100, int(len(knowledge_base) / 10)),
 
         chat_percent=min(100, int(chat_count / 6 * 100))
 
@@ -747,9 +698,7 @@ def health():
 
         "status":"running",
 
-        "knowledge_base_rows":len(df),
-
-        "embedding_model":"paraphrase-MiniLM-L6-v2",
+        "knowledge_base_rows":len(knowledge_base),
 
         "llm":"gpt-oss:120b-cloud"
 
