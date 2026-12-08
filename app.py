@@ -731,14 +731,6 @@ def internal_error(e):
 # Run Application
 # ==========================================================
 
-if __name__ == "__main__":
-
-    app.run(
-
-        debug=False,
-
-        host="0.0.0.0",
-
-        port=5001
-
-    )
+if __name__ == '__main__':
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host='0.0.0.0', port=port, debug=False)
